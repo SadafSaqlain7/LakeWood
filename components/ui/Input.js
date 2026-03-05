@@ -1,7 +1,5 @@
-import { View, TextInput, StyleSheet, Pressable, Image } from 'react-native';
-import { useState } from 'react';
-import { useRef } from 'react';
-import LockImage from '../assets/svgs/Lock.svg';
+import { View, TextInput, StyleSheet, Pressable } from 'react-native';
+import { useState, useRef } from 'react';
 
 export default function Input({
   value,
@@ -13,9 +11,10 @@ export default function Input({
   ...props
 }) {
   const [isFocused, setIsFocused] = useState(false);
+  const inputRef = useRef(null);
 
   return (
-    <Pressable onPress={() => inputRef?.focus()}>
+    <Pressable onPress={() => inputRef.current?.focus()}>
       <View
         style={[
           styles.container,
@@ -26,11 +25,13 @@ export default function Input({
         {Icon && Icon}
 
         <TextInput
+          ref={inputRef}
           {...props}
           style={[styles.input, inputStyle]}
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
+          placeholderTextColor="#222"
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
         />
@@ -51,12 +52,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   focusedBorder: {
-    borderColor: '#2ecc71', // green highlight
-  },
-  icon: {
-    width: 20,
-    height: 20,
-    marginRight: 10,
+    borderColor: '#2ecc71',
   },
   input: {
     flex: 1,

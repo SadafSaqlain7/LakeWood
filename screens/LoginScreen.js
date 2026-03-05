@@ -1,24 +1,26 @@
 import { Text, Image, Button, View, StyleSheet, Pressable, TextInput } from 'react-native';
 import { fonts } from '../theme/theme';
-import { useState } from 'react';
-import LogoTextContainer from './LogoTextContainer';
-import Input from './Input';
-import ActionButton from './ActionButton';
-import FooterText from './FooterText';
-import Divider from './Divider';
-import RememberMeCheckbox from './RememberCheckBox';
-import GobackArrow from './GobackArrow';
+import { useContext, useState } from 'react';
+import LogoTextContainer from '../components/ui/LogoTextContainer';
+import Input from '../components/ui/Input';
+import ActionButton from '../components/ui/ActionButton';
+import FooterText from '../components/ui/FooterText';
+import Divider from '../components/ui/Divider';
+import RememberMeCheckbox from '../components/ui/RememberCheckBox';
+import GobackArrow from '../components/ui/GobackArrow';
 import { Ionicons } from '@expo/vector-icons';
 import AppleLogo from '../assets/svgs/applelogoblack.svg';
 import FacebookLogo from '../assets/svgs/facebooklogo.svg';
 import GoogleLogo from '../assets/svgs/googlelogo.svg'
 import LockImage from '../assets/svgs/Lock.svg';
 import MessageImage from '../assets/svgs/Message.svg';
-
-import SignUpScreen from './SignUpScreen';
+import HomeScreen from '../screens/HomeScreen';
+import SignUpScreen from '../screens/SignUpScreen';
+import { AuthContext } from '../App';
 
 export default function LoginScreen({ value, icon, placeholder, navigation }) {
-
+    //const { setUser } = useContext(AuthContext)
+    const { user, setUser } = useContext(AuthContext);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     return (
@@ -32,15 +34,14 @@ export default function LoginScreen({ value, icon, placeholder, navigation }) {
 
             <Input
                 placeholder="Email"
-                Icon={<MessageImage/>}
+                Icon={<MessageImage />}
                 value={email}
                 onChangeText={setEmail}
             />
-            
+
             <Input
                 placeholder="Password"
-                // Icon={<LockImage/>}
-                Icon={<LockImage/>}
+                Icon={<LockImage />}
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}
@@ -52,7 +53,7 @@ export default function LoginScreen({ value, icon, placeholder, navigation }) {
                 </Pressable>
             </View>
 
-            <ActionButton title="Sign In" onPress={() => navigation.navigate("LoginScreen")} />
+            <ActionButton title="Sign In" onPress={() => setUser({ userId: '1234' })} />
 
             <Divider style={styles.divider} />
 

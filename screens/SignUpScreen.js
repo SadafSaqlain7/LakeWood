@@ -1,12 +1,14 @@
 import { Text, View, Pressable, StyleSheet } from 'react-native';
 import { useState } from 'react';
-import GobackArrow from './GobackArrow';
-import Input from './Input';
-import ActionButton from './ActionButton';
-import FooterText from './FooterText';
-import LogoTextContainer from './LogoTextContainer';
+import GobackArrow from '../components/ui/GobackArrow';
+import Input from '../components/ui/Input';
+import ActionButton from '../components/ui/ActionButton'; 
+import FooterText from '../components/ui/FooterText';
+import LogoTextContainer from '../components/ui/LogoTextContainer';
 import ProfileImage from '../assets/svgs/Profile.svg';
 import MessageImage from '../assets/svgs/Message.svg';
+import LockImage from '../assets/svgs/Lock.svg';
+
 
 export default function SignUpScreen({navigation}) {
 

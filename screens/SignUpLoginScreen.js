@@ -1,14 +1,14 @@
 import { Text, View, Button, StyleSheet, Image, Pressable } from "react-native";
 import { fonts } from "../theme/theme";
-import LogoTextContainer from './LogoTextContainer';
-import FooterText from './FooterText';
-import Divider from './Divider';
-import ActionButton from './ActionButton';
-import SignUpScreen from "./SignUpScreen";
+import LogoTextContainer from '../components/ui/LogoTextContainer';
+import FooterText from '../components/ui/FooterText';
+import Divider from '../components/ui/Divider';
+import ActionButton from '../components/ui/ActionButton';
+import SignUpScreen from "./SignUpScreen"; 
 import Applelogo from '../assets/svgs/applelogowhite.svg';
 import FacebookLogo from '../assets/svgs/facebooklogo.svg';
 import GoogleLogo from '../assets/svgs/googlelogo.svg';
-
+import CloudImage from '../assets/svgs/Cloud.svg';
 
 export default function SignUpLoginScreen({ navigation }) {
   return (

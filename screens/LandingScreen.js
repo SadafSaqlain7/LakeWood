@@ -3,10 +3,14 @@ import { fonts } from "../theme/theme";
 import BuyImage from '../assets/svgs/buyImage.svg';
 import SellImage from '../assets/svgs/sellImage.svg';
 import LogoImage from '../assets/svgs/LogoImage.svg';
+
+
 export default function LandingScreen({ navigation }) {
   return (
     <View style={styles.container}>
+      
       <LogoImage style={styles.LogoContainer} />
+      
       <Text style={styles.textContainer}>Selling Made Simple</Text>
       <View style={styles.ImageContainer}>
         <Pressable onPress={() => navigation.navigate("SignUpLoginScreen")}>
